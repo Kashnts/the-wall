@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE WALL</title>
+    <style>
+        /* CORE DESIGN: BRUTALIST MINIMALISM */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body, html {
+            width: 100%;
+            height: 100%;
+            background-color: #000000;
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.1s ease;
+        }
+
+        /* SCREEN 1: LOCKED STATE */
+        #locked-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 800px;
+            padding: 40px 20px;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .hint-container {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            margin-bottom: 60px;
+            letter-spacing: 2px;
+            line-height: 1.6;
+        }
+
+        .hint-title {
+            font-size: 14px;
+            color: #555555;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .hint-text {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .rule-text {
+            font-size: 14px;
+            color: #ff0000;
+            letter-spacing: 3px;
+            margin-top: 20px;
+        }
+
+        .input-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid #333333;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 16px;
+            padding: 10px;
+            text-align: center;
+            outline: none;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            border-bottom-color: #ffffff;
+        }
+
+        button {
+            background: transparent;
+            border: 1px solid #333333;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 14px;
+            padding: 12px;
+            cursor: pointer;
+            letter-spacing: 4px;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: #ffffff;
+            color: #000000;
+            border-color: #ffffff;
+        }
+
+        /* SCREEN 2: UNLOCKED STATE */
+        #unlocked-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            background-color: #ff0000;
+            color: #ffffff;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .unlocked-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            max-width: 900px;
+            width: 100%;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .congrats-message {
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            line-height: 1.5;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+        }
+
+        .render-image {
+            max-width: 100%;
+            max-height: 55vh;
+            object-fit: contain;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .counter-box {
+            font-size: 16px;
+            letter-spacing: 3px;
+            color: #ffffff;
+            font-weight: bold;
+            border: 1px solid #ffffff;
+            padding: 10px 20px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        /* メール送信ボタンのスタイリング */
+        .email-btn {
+            background: #ffffff;
+            color: #ff0000;
+            border: 2px solid #ffffff;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 15px 30px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .email-btn:hover {
+            background: #000000;
+            color: #ffffff;
+            border-color: #000000;
+        }
+
+        /* GLITCH ANIMATION FOR WRONG PASSWORD */
+        @keyframes glitch {
+            0% { background-color: #ff0000; }
+            100% { background-color: #000000; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="locked-screen">
+        <div class="hint-container">
+            <div>
+                <div class="hint-title">HINT 1</div>
+                <div class="hint-text">-  .-  -.-  .  /  -  ....  .</div>
+            </div>
+            <div>
+                <div class="hint-title">HINT 2</div>
+                <div class="hint-text">38°15'22.5"N 140°52'19.1"E (The color of the gate)</div>
+            </div>
+            <div>
+                <div class="hint-title">HINT 3</div>
+                <div class="hint-text">What is the title of the book in which the 1999 savior concealed the illegal file?</div>
+            </div>
+            <div class="rule-text">(ENTER WITH ALL CAPS!!!)</div>
+        </div>
+
+        <div class="input-container">
+            <input type="text" id="password-input" placeholder="ENTER CODE" autocomplete="off">
+            <button id="submit-btn">ENTER</button>
+        </div>
+    </div>
+
+    <div id="unlocked-screen">
+        <div class="unlocked-content">
+            <div class="congrats-message">
+                Congrats!!!you get the prize”3D printed THE RED PIN”!!!!<br>
+                Take the red one and see the world.
+            </div>
+            <img src="redpin.png" alt="THE TRUTH" class="render-image">
+            <div class="counter-box" id="counter-display">YOU ARE THE 00000th BREAKTHROUGH</div>
+            
+            <!-- メール送信ボタン -->
+            <button class="email-btn" id="email-submit-btn">CLAIM YOUR PRIZE (SEND EMAIL)</button>
+        </div>
+    </div>
+
+    <script>
+        const input = document.getElementById('password-input');
+        const btn = document.getElementById('submit-btn');
+        const lockedScreen = document.getElementById('locked-screen');
+        const unlockedScreen = document.getElementById('unlocked-screen');
+        const counterDisplay = document.getElementById('counter-display');
+        const emailBtn = document.getElementById('email-submit-btn');
+
+        // CORRECT ANSWER
+        const SECRET_CODE = "TAKETHEREDSIMULACRAANDSIMULATION";
+
+        function playBuzzerSound() {
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
+                
+                const ctx = new AudioContext();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(120, ctx.currentTime);
+                
+                gain.gain.setValueAtTime(0.3, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+                
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                
+                osc.start();
+                osc.stop(ctx.currentTime + 0.3);
+            } catch (e) {
+                console.error("Audio error:", e);
+            }
+        }
+
+        function triggerUnlock() {
+            lockedScreen.style.display = 'none';
+            unlockedScreen.style.display = 'flex';
+            document.body.style.backgroundColor = '#ff0000';
+        }
+
+        function triggerGlitch() {
+            document.body.style.animation = 'glitch 0.3s ease';
+            setTimeout(() => {
+                document.body.style.animation = '';
+            }, 300);
+        }
+
+        function checkPassword() {
+            const userAnswer = input.value.replace(/\s+/g, '').toUpperCase();
+
+            if (userAnswer === SECRET_CODE) {
+                triggerUnlock();
+            } else {
+                playBuzzerSound();
+                triggerGlitch();
+                input.value = ''; // 【追加】間違えた時に入力欄のテキストを空にする
+            }
+        }
+
+        // メール送信処理
+        emailBtn.addEventListener('click', function() {
+            const email = "takeitandseetheworld@gmail.com";
+            const subject = encodeURIComponent("THE WALL - PRIZE CLAIM");
+            
+            const body = encodeURIComponent(
+                "【THE RED PIN 応募情報】\n\n" +
+                "お名前：\n" +
+                "ご住所：〒\n" +
+                "お電話番号：\n\n" +
+                "※このメールに「クリア画面のスクリーンショット」を添付して送信してください。"
+            );
+            
+            window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+        });
+
+        btn.addEventListener('click', checkPassword);
+
+        input.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+    </script>
+</body>
+</html>
